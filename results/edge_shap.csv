@@ -1,0 +1,11 @@
+feature,mean_abs_shap,dataset
+tcp.ack,0.9542073305154943,Edge-IIoTset
+tcp.seq,0.800983414288968,Edge-IIoTset
+tcp.checksum,0.48504107137678376,Edge-IIoTset
+tcp.flags,0.3820898545371836,Edge-IIoTset
+tcp.len,0.3026202790987318,Edge-IIoTset
+tcp.connection.rst,0.13559126947031372,Edge-IIoTset
+udp.stream,0.05312317162170045,Edge-IIoTset
+icmp.seq_le,0.037111933124061455,Edge-IIoTset
+tcp.ack_raw,0.0021561790223790303,Edge-IIoTset
+icmp.checksum,0.0,Edge-IIoTset

@@ -1,0 +1,6 @@
+,Benign,DoS,Subflood,UnauthPub,UnauthSub
+Benign,299490,6,1312,2424,1593
+DoS,58,154932,0,1,9
+Subflood,3432,0,146640,30,218
+UnauthPub,2563,0,17,36303,202
+UnauthSub,5957,1,110,89,20273

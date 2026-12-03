@@ -1,0 +1,3 @@
+dataset,t1,t2,f_benign,f_attack,overhead_us,E_pi_0_9,E_pi_0_99,LightGBM,XGBoost,CNN_fp32
+Edge-IIoTset,16.13,97.88,0.08,0.96,24.72,57.37,49.61,282.07,525.4,6.16
+ROSIDS23,15.57,153.51,0.1,0.98,22.04,67.14,55.05,112.45,188.98,6.17

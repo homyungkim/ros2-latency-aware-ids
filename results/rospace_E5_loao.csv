@@ -1,0 +1,7 @@
+held_out,detected_as_attack,n
+metasploit SYN flood,0.4471863951083844,291601
+nmap SYN flood,0.9538583929992045,11313
+nmap discovery,0.00015166835187057634,19780
+ros2 node crashing,0.00030120481927710846,3320
+ros2 reconnaissance,0.0,20017
+ros2 reflection,0.0,3748

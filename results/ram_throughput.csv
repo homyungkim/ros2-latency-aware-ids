@@ -1,0 +1,9 @@
+dataset,model,rss_mb,thr_b64,size_kB
+edge,LightGBM,338.6,3812,23175.3
+edge,XGBoost,360.8,13909,13681.3
+edge,Random forest,2134.5,1862,950782.0
+edge,Proposed cascade,306.7,14973,2194.6
+rosids,LightGBM,306.3,10857,9003.7
+rosids,XGBoost,314.1,37390,6800.7
+rosids,Random forest,593.7,2025,151429.7
+rosids,Proposed cascade,316.5,14726,4296.6
