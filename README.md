@@ -10,10 +10,10 @@ Department of AI Software, Kyungwoon University, Gumi, South Korea.
 
 | Folder | What it holds |
 |---|---|
-| `notebooks/` | `ids_experiments.ipynb` — leakage-free evaluation, cascade IDS, baselines, ablation, LOAO, SHAP, model export (run on Kaggle) |
+| `notebooks/` | `ids_experiments.ipynb` — leakage-controlled evaluation, cascade IDS, baselines, ablation, LOAO, SHAP, model export (run on Kaggle) |
 | `scripts/data_prep/` | `rospace_sample.py` — class-stratified sample of ROSPaCe_reduced |
 | `scripts/figures/` | figure scripts for the manuscript |
-| `latency/` | batch-1 latency measurement on a 1-core / 2 GB container (lab workstation) |
+| `latency/` | batch-1 latency measurement in a container pinned to one CPU core (lab workstation) |
 | `ros2_testbed/` | ROS 2 Jazzy + Gazebo Harmonic UR5e testbed (Docker Compose) |
 | `ros1_testbed/` | ROS 1 Noetic + Gazebo Classic testbed and detection-delay analysis |
 | `results/` | per-fold and summary results behind every table and figure (see `results/README.md`) |

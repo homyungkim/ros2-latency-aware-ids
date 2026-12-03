@@ -27,7 +27,7 @@ Each attack starts 60 s into the run (benign period first) and writes its start 
   at 500 Hz.
 * `nodes/teleop.py`, `nodes/recorder.py` — same trajectory and metrics as the ROS 2 testbed.
 * `ids/` — the same online detector as the ROS 2 testbed (packets → flows → cascade from `06_결과/rosids/models`),
-  1 CPU / 2 GB. Runs in the sim network namespace (mirror of the controller port).
+  1 CPU (quota) / 2 GiB. Runs in the sim network namespace (mirror of the controller port).
 * `run_r1.ps1` — runs a condition N times and prints the control-quality and IDS summaries.
 * `analyze_detection.py` — after R1_C3, pairs each run's IDS flow log with its attack-start time and reports
   detection delay and pre-attack false alarms (`runs/detection_summary.csv`).

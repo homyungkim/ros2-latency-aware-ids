@@ -51,7 +51,7 @@ ROS 2 Jazzy + Gazebo Harmonic(헤드리스) + UR5e + ros2_control 500 Hz를 Dock
 | C3 attack + IDS | sim, teleop, ids, attacker | `... -Cond C3 -Attack dos -Runs 5` |
 
 * `ids` runs in the network namespace of `sim` (`network_mode: service:sim`), so it sees all traffic of the
-  robot controller, like a mirror port. It is limited to 1 CPU and 2 GB (edge-class budget).
+  robot controller, like a mirror port. It is limited to one CPU core (CPU quota, not pinned) and 2 GiB of memory (edge-class budget).
 * `ids/ids_runtime.py`: packets -> bidirectional flows (CICFlowMeter-style features of ROSIDS23, idle 1 s /
   active 5 s timeouts) -> exported cascade from `06_결과/rosids/models`. Logs per-flow preprocessing and
   inference time, labels, first alert time and CPU use (`runs/<tag>_ids_flows.csv`, `_ids_summary.json`).
