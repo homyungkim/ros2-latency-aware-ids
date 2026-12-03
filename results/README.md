@@ -21,7 +21,8 @@ All classification metrics use the leakage-controlled protocol: stratified 5-fol
 | `ros1_testbed_summary.json` | ROS 1 (Noetic) testbed detection summary | Section VI-F |
 | `<ds>_shap.csv` | mean absolute SHAP values of the Stage 1 detector | Fig. 9 |
 | `<ds>_ksel.csv` | validation macro-F1 per candidate feature count k | Section IV-B |
-| `<ds>_nemenyi.csv` | Nemenyi post hoc p-values after the Friedman test | Section VI-A |
+| `<ds>_nemenyi.csv` | Nemenyi post hoc p-values (5 tree models, seeds as blocks) | Section VI-A |
+| `stats_seed_blocks.csv` | Friedman tests with the five seeds as blocks (`scripts/stats_seed_blocks.py`) | Sections V-F, VI-A |
 | `<ds>_tuning_trials_A_all_features.csv`, `<ds>_tuning_trials_B_kstar.csv` | Optuna trials of the two-stage hyperparameter search (seed 0) | Section V-B |
 
 Cross-validation folds are not stored: they are regenerated deterministically from the fixed seeds in `notebooks/ids_experiments.ipynb`.

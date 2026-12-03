@@ -463,18 +463,21 @@ perclass.to_csv(f"{OUT}/{DATASET}_perclass.csv", index=False)
 pd.DataFrame(confusion_matrix(yt, yp), index=CLASSES, columns=CLASSES).to_csv(f"{OUT}/{DATASET}_confusion.csv")
 print(perclass)
 
-# %% Statistical test (Friedman + Nemenyi, Section V-C) --------------------------
+# %% Statistical test (Friedman + Nemenyi, Section V-F) --------------------------
+# The five folds of one seed share most of their training data, so fold scores are averaged
+# within each seed and the five seeds are used as blocks (not the 25 seed-fold pairs).
 from scipy.stats import friedmanchisquare
-pivot = e1.pivot_table(index=["seed", "fold"], columns="model", values="macro_f1")
+pivot = e1.groupby(["seed", "model"])["macro_f1"].mean().unstack()
 stat, pval = friedmanchisquare(*[pivot[c] for c in pivot.columns])
-print(f"Friedman chi2={stat:.3f}, p={pval:.3g}")
+print(f"Friedman (seeds as blocks, n={len(pivot)}): chi2={stat:.3f}, p={pval:.3g}")
 try:
     import scikit_posthocs as sp
     sp.posthoc_nemenyi_friedman(pivot.values).set_axis(pivot.columns, axis=0).set_axis(pivot.columns, axis=1)\
         .to_csv(f"{OUT}/{DATASET}_nemenyi.csv")
 except ImportError:
     print("pip install scikit-posthocs for the Nemenyi post hoc test")
-json.dump({"friedman_chi2": float(stat), "p": float(pval)}, open(f"{OUT}/{DATASET}_friedman.json", "w"))
+json.dump({"blocks": "seed", "n_blocks": int(len(pivot)), "friedman_chi2": float(stat), "p": float(pval)},
+          open(f"{OUT}/{DATASET}_friedman.json", "w"))
 
 # %% E2: evaluation leakage configurations L0-L3 (Table X) ------------------------
 leak = []
