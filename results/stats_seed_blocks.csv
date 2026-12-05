@@ -1,6 +1,6 @@
 dataset,models,n_blocks,friedman_chi2,p
-edge,all 9 models,5,39.36,4.214231150616318e-06
-edge,5 tree models,5,20.0,0.0004993992273873336
+edge,all 9 models,5,39.147,4.616772246358739e-06
+edge,5 tree models,5,18.4,0.0010306018987383497
 rosids,all 9 models,5,39.68,3.674720229081626e-06
 rosids,5 tree models,5,20.0,0.0004993992273873336
 rospace,all 9 models,5,38.827,5.293023186317743e-06

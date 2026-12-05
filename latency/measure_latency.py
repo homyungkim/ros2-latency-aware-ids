@@ -102,6 +102,8 @@ def main():
     ap.add_argument("--n", type=int, default=100_000)
     ap.add_argument("--warmup", type=int, default=1_000)
     ap.add_argument("--out", default="/work")
+    ap.add_argument("--only", default="", help="measure only this model file (e.g. cascade_pipeline) in a fresh process, "
+                                              "so that the peak RSS belongs to this model alone; the 1D-CNN part is skipped")
     a = ap.parse_args()
     M, D = a.models, a.dataset
     meta = json.load(open(f"{M}/{D}_meta.json"))
@@ -112,7 +114,7 @@ def main():
     # ---- tree models and the cascade (sklearn/imblearn pipelines) ----
     for path in sorted(glob.glob(f"{M}/{D}_*.joblib")):
         name = os.path.basename(path)[len(D) + 1:-7]
-        if name in ("cnn_preprocessor",):
+        if name in ("cnn_preprocessor",) or (a.only and name != a.only):
             continue
         kb = os.path.getsize(path) / 1024
         try:
@@ -149,6 +151,8 @@ def main():
 
     # ---- 1D-CNN via ONNX Runtime (FP32 and INT8), one thread ----
     try:
+        if a.only:
+            raise RuntimeError("--only given")
         import onnxruntime as ort
         if not os.path.exists(f"{M}/{D}_cnn_preprocessor.joblib"):
             raise FileNotFoundError("CNN preprocessor not exported")
@@ -174,7 +178,7 @@ def main():
         print("1D-CNN skipped:", repr(e))
 
     df = pd.DataFrame(rows).round(2)
-    out = f"{a.out}/latency_{D}.csv"; df.to_csv(out, index=False)
+    out = f"{a.out}/latency_{D}" + (f"_{a.only}" if a.only else "") + ".csv"; df.to_csv(out, index=False)
     print(df.to_string(index=False)); print("saved", out)
 
 

@@ -1,0 +1,62 @@
+{
+ "session_ids_removed": [
+  "tcp.ack_raw",
+  "tcp.checksum",
+  "icmp.checksum",
+  "udp.stream"
+ ],
+ "records_raw": 157800,
+ "records_used": 60362,
+ "n_features": 34,
+ "top10_reranked": [
+  "tcp.ack",
+  "tcp.seq",
+  "tcp.flags",
+  "tcp.len",
+  "icmp.seq_le",
+  "tcp.connection.syn",
+  "http.content_length",
+  "dns.qry.name",
+  "http.request.version",
+  "tcp.flags.ack"
+ ],
+ "kept6": [
+  "tcp.ack",
+  "tcp.seq",
+  "tcp.flags",
+  "tcp.len",
+  "icmp.seq_le",
+  "tcp.connection.rst"
+ ],
+ "rank_top20": [
+  "tcp.ack",
+  "tcp.seq",
+  "tcp.flags",
+  "tcp.len",
+  "icmp.seq_le",
+  "tcp.connection.syn",
+  "http.content_length",
+  "dns.qry.name",
+  "http.request.version",
+  "tcp.flags.ack",
+  "http.request.method",
+  "http.response",
+  "tcp.connection.fin",
+  "udp.time_delta",
+  "tcp.connection.rst",
+  "dns.retransmission",
+  "dns.qry.qu",
+  "dns.qry.name.len",
+  "mqtt.conflags",
+  "mqtt.topic"
+ ],
+ "params": {
+  "d1": 4,
+  "d2": 8,
+  "lr1": 0.039906197138218594,
+  "n1": 95,
+  "n2": 53,
+  "rho": 0.95
+ },
+ "smote_mode": "none"
+}

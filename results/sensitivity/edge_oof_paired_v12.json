@@ -1,0 +1,17 @@
+{
+ "macro_f1": {
+  "mean_diff_pp": -0.09257418451307231,
+  "folds_oof_higher": 9,
+  "n": 25,
+  "wilcoxon_p_folds": 0.021908342838287354,
+  "seeds_oof_higher": 0
+ },
+ "far": {
+  "mean_diff_pp": 1.0306158826227922,
+  "folds_oof_higher": 15,
+  "n": 25,
+  "wilcoxon_p_folds": 0.0009116707630678172,
+  "seeds_oof_higher": 5
+ },
+ "hard_neg_ratio_oof_over_insample": 1.0041919555601277
+}

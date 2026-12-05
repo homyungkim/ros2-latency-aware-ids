@@ -22,7 +22,7 @@ PI_DEPLOY = 0.9           # benign share assumed for the expected-latency proxy 
 RHO = 0.995               # Stage 1 recall target (eq. 4)
 OUT = os.environ.get("IDS_OUT", "/kaggle/working/results")
 INPUT_ROOT = os.environ.get("IDS_INPUT", "/kaggle/input")
-print("ids_experiments v12.2 (latency-aware tuning; ROSPaCe payload/identifier drops) | DATASET =", DATASET)
+print("ids_experiments v13 (Edge-IIoTset session identifiers removed; Kuo & Wu baseline) | DATASET =", DATASET)
 
 import numpy as np
 import pandas as pd
@@ -40,7 +40,10 @@ CONFIG = {
         label="Attack_type", binary_label="Attack_label", benign="Normal",
         drop_ids=["frame.time", "ip.src_host", "ip.dst_host", "arp.src.proto_ipv4", "arp.dst.proto_ipv4",
                   "http.file_data", "http.request.full_uri", "icmp.transmit_timestamp", "http.request.uri.query",
-                  "tcp.options", "tcp.payload", "tcp.srcport", "tcp.dstport", "udp.port", "mqtt.msg"],
+                  "tcp.options", "tcp.payload", "tcp.srcport", "tcp.dstport", "udp.port", "mqtt.msg",
+                  # session identifiers kept by the dataset authors' drop list (Kim, companion audit): their values
+                  # are set by session state, and 60% of the deduplicated records differ only in them
+                  "tcp.ack_raw", "tcp.checksum", "icmp.checksum", "udp.stream"],
         id_regex=None),
     "rosids": dict(
         file_pattern="**/*.csv", label=None, binary_label=None, benign=None,   # label column auto-detected
@@ -123,8 +126,9 @@ def canonical_str(col):
     return s.where(num.isna(), num.astype(float).map(repr))
 
 
-def make_xy(df, keep_ids=(), dedup=True):
-    """keep_ids: identifier fields to retain (L1 leakage configuration); all others in id_cols are removed."""
+def make_xy(df, keep_ids=(), dedup=True, canon=True):
+    """keep_ids: identifier fields to retain (L1 leakage configuration); all others in id_cols are removed.
+    canon=False keeps the raw spelling of categorical values (configuration without canonicalization, Table X)."""
     X = df.drop(columns=[c for c in label_cols if c in df.columns])
     X = X.drop(columns=[c for c in id_cols if c in X.columns and c not in set(keep_ids)])
     y = df[cfg["label"]].astype(str).str.strip()
@@ -133,7 +137,7 @@ def make_xy(df, keep_ids=(), dedup=True):
     X = X.drop(columns=const)
     for c in X.columns:
         if not pd.api.types.is_numeric_dtype(X[c]):
-            X[c] = canonical_str(X[c])   # mixed-type columns (e.g. "0" and "GET") become one string category
+            X[c] = canonical_str(X[c]) if canon else X[c].astype(str).str.strip()   # mixed-type columns become one string category
     n0 = len(X)
     if dedup:
         dup = pd.concat([X, y.rename("__y")], axis=1).duplicated()
@@ -219,9 +223,15 @@ class Cascade(BaseEstimator, ClassifierMixin):
     """Stage 1: compact binary LightGBM on all inputs; Stage 2: multi-class model on inputs with p >= tau.
     tau = max{tau : recall_attack(tau) >= rho} on an internal validation split (eq. 4)."""
 
-    def __init__(self, benign=0, rho=RHO, d1=4, n1=80, lr1=0.1, d2=8, n2=200, stage2="xgb", random_state=0):
+    def __init__(self, benign=0, rho=RHO, d1=4, n1=80, lr1=0.1, d2=8, n2=200, stage2="xgb", random_state=0,
+                 hn="insample"):
         self.benign, self.rho, self.d1, self.n1, self.lr1 = benign, rho, d1, n1, lr1
         self.d2, self.n2, self.stage2, self.random_state = d2, n2, stage2, random_state
+        self.hn = hn            # hard negatives from "insample" (default) or "oof" Stage 1 scores (Table XI)
+
+    def _s1(self):
+        return lgb.LGBMClassifier(n_estimators=self.n1, max_depth=self.d1, num_leaves=2 ** self.d1 - 1,
+                                  learning_rate=self.lr1, reg_lambda=LGB_L2, random_state=self.random_state, verbose=-1)
 
     def _s2(self):
         if self.stage2 == "xgb":
@@ -241,7 +251,12 @@ class Cascade(BaseEstimator, ClassifierMixin):
         idx = int(np.floor((1 - self.rho) * len(pa)))   # largest tau keeping recall >= rho
         self.tau_ = float(pa[idx]) if len(pa) else 0.5
         self.s1_.fit(X, yb)                             # refit Stage 1 on the whole training fold
-        p_all = self.s1_.predict_proba(X)[:, 1]
+        if self.hn == "oof":                            # score each training record with a model that did not see it
+            p_all = np.zeros(len(X))
+            for a, b in StratifiedKFold(n_splits=5, shuffle=True, random_state=self.random_state).split(X, yb):
+                p_all[b] = self._s1().fit(X[a], yb[a]).predict_proba(X[b])[:, 1]
+        else:
+            p_all = self.s1_.predict_proba(X)[:, 1]
         sel = (yb == 1) | (p_all >= self.tau_)          # attacks + benign hard negatives
         self.classes_ = np.unique(y)
         self.map_ = {c: i for i, c in enumerate(np.unique(y[sel]))}
@@ -260,6 +275,37 @@ class Cascade(BaseEstimator, ClassifierMixin):
         return out
 
 
+# %% Reimplemented baseline: Kuo and Wu two-stage ensemble [56] --------------------
+from sklearn.ensemble import AdaBoostClassifier, VotingClassifier
+
+
+class KuoWu(BaseEstimator, ClassifierMixin):
+    """Two-stage detector after Kuo and Wu (CMC 2026): a decision tree filters benign traffic, and records it flags
+    as attacks are classified by a soft-voting ensemble of random forest, XGBoost, and AdaBoost trained on all classes."""
+
+    def __init__(self, benign=0, random_state=0):
+        self.benign, self.random_state = benign, random_state
+
+    def fit(self, X, y):
+        X = np.asarray(X, dtype=np.float32); y = np.asarray(y)
+        self.dt_ = DecisionTreeClassifier(random_state=self.random_state).fit(X, (y != self.benign).astype(int))
+        self.classes_ = np.unique(y)
+        self.ens_ = VotingClassifier([
+            ("rf", RandomForestClassifier(n_estimators=100, n_jobs=-1, random_state=self.random_state)),
+            ("xgb", xgb.XGBClassifier(n_estimators=100, max_depth=6, learning_rate=0.1, tree_method="hist",
+                                      device="cuda" if GPU else "cpu", random_state=self.random_state, n_jobs=-1)),
+            ("ada", AdaBoostClassifier(n_estimators=100, random_state=self.random_state))], voting="soft").fit(X, y)
+        return self
+
+    def predict(self, X):
+        X = np.asarray(X, dtype=np.float32)
+        out = np.full(len(X), self.benign)
+        att = self.dt_.predict(X) == 1
+        if att.any():
+            out[att] = self.ens_.predict(X[att])
+        return out
+
+
 # %% Model zoo ---------------------------------------------------------------
 def model_factory(name, seed):
     if name == "Decision tree":
@@ -273,6 +319,10 @@ def model_factory(name, seed):
         return lgb.LGBMClassifier(n_estimators=300, num_leaves=63, reg_lambda=LGB_L2, random_state=seed, verbose=-1)
     if name == "Proposed cascade":
         return Cascade(benign=BENIGN, random_state=seed, **BEST)
+    if name == "Cascade (OOF hard negatives)":
+        return Cascade(benign=BENIGN, random_state=seed, hn="oof", **BEST)
+    if name == "Kuo-Wu ensemble":
+        return KuoWu(benign=BENIGN, random_state=seed)
     raise ValueError(name)
 
 
@@ -452,6 +502,8 @@ for name in ML_MODELS:
         cascade_preds = preds
     pd.concat(all_rows).to_csv(f"{OUT}/{DATASET}_E1_folds.csv", index=False)   # saved after every model
 e1 = pd.concat(all_rows)
+kw, _ = run_cv("Kuo-Wu ensemble", X, Y)        # reimplemented baseline, all features (Table VIII, last row)
+kw.to_csv(f"{OUT}/kuowu_{DATASET}.csv", index=False)
 print(summarize(e1))
 summarize(e1).to_csv(f"{OUT}/{DATASET}_E1_summary.csv")
 
@@ -484,11 +536,14 @@ leak = []
 d = e1[e1.model == "Proposed cascade"].copy(); d["config"] = "L0 proposed protocol"; leak.append(d)   # reuse E1
 if NET_IDS:
     Xi, yi, _ = make_xy(raw, keep_ids=NET_IDS)
-    d, _ = run_cv("Proposed cascade", Xi, le.transform(yi), features=TOPK + NET_IDS)
+    d, _ = run_cv("Proposed cascade", Xi, le.transform(yi), features=TOPK + [c for c in NET_IDS if c in Xi.columns])
     d["config"] = "L1 network identifiers retained"; leak.append(d)
 d, _ = run_cv("Proposed cascade", X, Y, features=TOPK, smote="before_split"); d["config"] = "L2 SMOTE before split"; leak.append(d)
 Xn_, yn_, _ = make_xy(raw, dedup=False)
 d, _ = run_cv("Proposed cascade", Xn_, le.transform(yn_), features=TOPK); d["config"] = "L3 no deduplication"; leak.append(d)
+if DATASET == "edge":                              # serialization artifact of Edge-IIoTset (Section VI-B)
+    Xr_, yr_, _ = make_xy(raw, canon=False)
+    d, _ = run_cv("Proposed cascade", Xr_, le.transform(yr_), features=TOPK); d["config"] = "no canonicalization"; leak.append(d)
 leak = pd.concat(leak)
 leak_s = leak.groupby("config")["macro_f1"].agg(["mean", "std"])
 leak_s["delta_pp"] = (leak_s["mean"] - leak_s.loc["L0 proposed protocol", "mean"]) * 100
@@ -502,6 +557,7 @@ alt = "none" if SMOTE_ON else "in_fold"
 d, _ = run_cv("Proposed cascade", X, Y, features=TOPK, smote=alt)
 d["variant"] = "w/o SMOTE" if SMOTE_ON else "with SMOTE"; abl.append(d)
 d, _ = run_cv("LightGBM", X, Y, features=TOPK); d["variant"] = "Single model (no cascade, k* features)"; abl.append(d)
+d, _ = run_cv("Cascade (OOF hard negatives)", X, Y, features=TOPK); d["variant"] = "OOF hard negatives"; abl.append(d)
 abl = pd.concat(abl); abl.groupby("variant")[["macro_f1", "far"]].agg(["mean", "std"]).to_csv(f"{OUT}/{DATASET}_E3_ablation.csv")
 
 # %% E5: leave-one-attack-out (Section VI-E) -----------------------------------

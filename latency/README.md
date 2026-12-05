@@ -32,3 +32,14 @@ powershell -ExecutionPolicy Bypass -File .\run_latency.ps1 -Dataset edge
 ## 측정 장비 (원고 표에 기재)
 Intel Core Ultra 7 258V (8코어: P 4 + LP-E 4), 32 GB RAM, Windows 11 Home (빌드 26200), WSL2 + Docker 29.8.0.
 하이브리드 CPU라서 결과를 해석할 때 컨테이너가 고정된 코어의 종류(P/E)에 따라 값이 달라질 수 있습니다. 원고에는 "1 vCPU pinned within a WSL2 VM"으로 적습니다.
+
+## 모델별 최대 메모리 (Table XII의 Peak RAM)
+`run_latency.ps1`은 모든 모델을 한 프로세스에서 차례로 측정하므로 `rss_mb`가 앞 모델의 메모리까지 누적됩니다.
+모델별 최대 메모리는 모델마다 새 컨테이너에서 따로 잽니다.
+```
+powershell -ExecutionPolicy Bypass -File .\run_ram.ps1 -Dataset edge -Folder edge_v13
+```
+결과는 `06_결과\<Folder>\latency_<ds>_<model>.csv`에 저장되고(`--only <model>`), `rss_mb`와 `thr_b64`를 Table XII에 씁니다.
+
+## INT8 1D-CNN (Edge-IIoTset, v13)
+Kaggle 실행에서 INT8 양자화 단계가 건너뛰어져, FP32 모델을 ONNX Runtime 정적 양자화(QDQ, scikit-learn 1.6.1 전처리, 측정용 기록 1,000건 보정)로 변환했습니다. FP32와 INT8의 예측 일치율은 처음 5,000건 기준 97.3%입니다.
