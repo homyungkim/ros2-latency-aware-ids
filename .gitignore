@@ -3,6 +3,7 @@ data/*
 !data/README.md
 *.csv
 !results/*.csv
+!results/sensitivity/*.csv
 *.parquet
 *.tar.gz
 *.zip
