@@ -20,6 +20,8 @@ An interrupted run continues with the same command. The phases `checks` and `ext
 | `results/latency_e2e.csv` | preprocessing plus inference per record, one core |
 | `results/latency_fair.csv` | cost of the cascade and of its Stage 2 model alone |
 | `results/checks/` | public datasets: size-matched single model, tuning repeated inside each fold, random versus 5 min time-blocked folds |
+| `results/checks/nested_full_*.csv` | fully nested selection: ranking, choice of k and both tuning stages repeated inside each outer training fold (`checks/nested_full.py`, `run_nested.ps1`) |
+| `checks/edge_artifacts.py` | direct check of value spellings in the public Edge-IIoTset file |
 | `results/ros2_cascade.joblib` | trained cascade (load with `ids/cascade_def.py` on the path; open only joblib files you trust) |
 | `nodes/`, `ids/`, `docker/`, `checks/` | testbed nodes, detector and evaluation code |
 
