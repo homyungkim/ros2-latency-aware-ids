@@ -14,6 +14,7 @@ An interrupted run continues with the same command. The phases `checks` and `ext
 |---|---|
 | `data_features/ros2_windows.parquet` | 21,831 labelled windows (one remote peer, 0.5 s, 28 features) from 57 runs; columns `tag`, `rep`, `profile`, `attack`, `level` identify the run |
 | `results/ros2_summary.csv`, `ros2_folds.csv`, `ros2_perclass.csv` | offline tests: P1 unseen repetition, P2 unseen intensity, P3 unseen attack type |
+| `results/hybrid_*.csv` | exploratory combination of the cascade with a packet-rate threshold (`ids/hybrid.py`), added after the main results were known |
 | `results/online_runs.csv`, `online_summary.csv` | 40 online runs: detection, delay, false alarms, processor load, control timing |
 | `results/online/` | per-run logs: every window decision (`*_alerts.csv`), detector and control summaries, `/joint_states` intervals (`intervals/*.csv.gz`) |
 | `results/latency_e2e.csv` | preprocessing plus inference per record, one core |
