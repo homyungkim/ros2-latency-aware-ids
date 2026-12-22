@@ -1,5 +1,7 @@
 # results
 
+Table, figure, and section numbers below refer to the earlier version of the manuscript (release v1.1). Results of the native ROS 2 experiment are in `../ros2_testbed_v2/results/`.
+
 Result files behind the tables and figures of the paper. `<ds>` is `edge` (Edge-IIoTset), `rosids` (ROSIDS23), or `rospace` (ROSPaCe).
 All classification metrics use the leakage-controlled protocol: stratified 5-fold cross-validation repeated with 5 seeds (25 runs per model).
 The Edge-IIoTset files come from protocol v13, in which the session identifiers `tcp.ack_raw`, `tcp.checksum`, `icmp.checksum`, and `udp.stream` are removed before deduplication.

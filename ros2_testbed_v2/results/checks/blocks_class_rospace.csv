@@ -1,0 +1,71 @@
+dataset,split,fold,cls,n_train,n_test,test_blocks,f1
+rospace,time blocks,0,metasploit SYN flood,243884,47717,27,95.33319621554915
+rospace,time blocks,0,nmap SYN flood,9119,2194,5,99.84043765671301
+rospace,time blocks,0,nmap discovery,16525,3255,12,89.46082423847533
+rospace,time blocks,0,observe,107641,23650,73,80.54032969965716
+rospace,time blocks,0,ros2 node crashing,2657,663,4,6.847360912981455
+rospace,time blocks,0,ros2 reconnaissance,16812,3205,6,30.14354066985646
+rospace,time blocks,0,ros2 reflection,3327,421,4,1.8433179723502304
+rospace,time blocks,1,metasploit SYN flood,248045,43556,27,94.05673017963801
+rospace,time blocks,1,nmap SYN flood,9125,2188,5,99.65604219215776
+rospace,time blocks,1,nmap discovery,15654,4126,17,92.9074568860821
+rospace,time blocks,1,observe,101839,29452,83,79.54530691783046
+rospace,time blocks,1,ros2 node crashing,2786,534,3,0.0
+rospace,time blocks,1,ros2 reconnaissance,14820,5197,10,33.57915437561455
+rospace,time blocks,1,ros2 reflection,2846,902,9,17.217217217217218
+rospace,time blocks,2,metasploit SYN flood,220017,71584,27,97.59873595797615
+rospace,time blocks,2,nmap SYN flood,8235,3078,6,99.8538249147312
+rospace,time blocks,2,nmap discovery,15182,4598,15,79.57413249211356
+rospace,time blocks,2,observe,100200,31091,81,81.2181943833637
+rospace,time blocks,2,ros2 node crashing,2034,1286,6,0.45420136260408783
+rospace,time blocks,2,ros2 reconnaissance,16530,3487,7,44.02051939724271
+rospace,time blocks,2,ros2 reflection,2145,1603,14,1.229256299938537
+rospace,time blocks,3,metasploit SYN flood,224884,66717,27,97.27157313297647
+rospace,time blocks,3,nmap SYN flood,9296,2017,4,78.03445575567737
+rospace,time blocks,3,nmap discovery,16810,2970,12,92.08731241473397
+rospace,time blocks,3,observe,100729,30562,80,80.41263826134836
+rospace,time blocks,3,ros2 node crashing,2564,756,5,1.3500482160077145
+rospace,time blocks,3,ros2 reconnaissance,15044,4973,10,33.986275733000625
+rospace,time blocks,3,ros2 reflection,3224,524,7,9.090909090909092
+rospace,time blocks,4,metasploit SYN flood,229574,62027,26,96.6711390214276
+rospace,time blocks,4,nmap SYN flood,9477,1836,3,99.70019078768057
+rospace,time blocks,4,nmap discovery,14949,4831,20,92.75544388609715
+rospace,time blocks,4,observe,114755,16536,73,74.64684928141506
+rospace,time blocks,4,ros2 node crashing,3239,81,2,0.0
+rospace,time blocks,4,ros2 reconnaissance,16862,3155,6,40.418250950570346
+rospace,time blocks,4,ros2 reflection,3450,298,3,65.46275395033861
+rospace,random,0,metasploit SYN flood,233281,58320,134,98.79475001276748
+rospace,random,0,nmap SYN flood,9051,2262,23,99.77856510186005
+rospace,random,0,nmap discovery,15824,3956,76,94.62863017219225
+rospace,random,0,observe,105032,26259,380,94.79848963550897
+rospace,random,0,ros2 node crashing,2656,664,17,93.87121799844842
+rospace,random,0,ros2 reconnaissance,16014,4003,39,91.10383064516128
+rospace,random,0,ros2 reflection,2998,750,37,95.30112508272667
+rospace,random,1,metasploit SYN flood,233281,58320,134,98.77022653721683
+rospace,random,1,nmap SYN flood,9050,2263,23,99.80101702409905
+rospace,random,1,nmap discovery,15824,3956,76,94.35740669978347
+rospace,random,1,observe,105033,26258,385,94.58314069964555
+rospace,random,1,ros2 node crashing,2656,664,18,91.87898089171973
+rospace,random,1,ros2 reconnaissance,16013,4004,39,90.77231695085256
+rospace,random,1,ros2 reflection,2999,749,37,94.63087248322147
+rospace,random,2,metasploit SYN flood,233281,58320,134,98.85188752418537
+rospace,random,2,nmap SYN flood,9050,2263,23,99.7789566755084
+rospace,random,2,nmap discovery,15824,3956,76,94.47057328079319
+rospace,random,2,observe,105033,26258,382,94.82027366764542
+rospace,random,2,ros2 node crashing,2656,664,17,87.93388429752066
+rospace,random,2,ros2 reconnaissance,16013,4004,39,91.11588525211677
+rospace,random,2,ros2 reflection,2999,749,37,96.09164420485176
+rospace,random,3,metasploit SYN flood,233281,58320,134,98.78984526029824
+rospace,random,3,nmap SYN flood,9050,2263,23,99.82308712958867
+rospace,random,3,nmap discovery,15824,3956,76,94.30541368743616
+rospace,random,3,observe,105033,26258,378,94.72814601344861
+rospace,random,3,ros2 node crashing,2656,664,18,95.59164733178655
+rospace,random,3,ros2 reconnaissance,16014,4003,39,90.4372283303503
+rospace,random,3,ros2 reflection,2998,750,37,95.42395693135936
+rospace,random,4,metasploit SYN flood,233280,58321,134,98.86094699742904
+rospace,random,4,nmap SYN flood,9051,2262,23,99.86731534719151
+rospace,random,4,nmap discovery,15824,3956,76,94.15204678362574
+rospace,random,4,observe,105033,26258,382,94.91558091126359
+rospace,random,4,ros2 node crashing,2656,664,20,91.25902165196472
+rospace,random,4,ros2 reconnaissance,16014,4003,39,91.64257886137992
+rospace,random,4,ros2 reflection,2998,750,37,95.82772543741588

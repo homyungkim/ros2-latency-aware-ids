@@ -1,0 +1,10 @@
+{
+ "tag": "C3_subflood_o2",
+ "packets": 1508084,
+ "dropped": 0,
+ "windows": 825,
+ "cpu_percent": 15.1,
+ "mean_packet_us": 7.029235252147759,
+ "decision_p50_us": 227.408,
+ "decision_p99_us": 1053.1257599999997
+}

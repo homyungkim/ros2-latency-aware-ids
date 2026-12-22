@@ -30,3 +30,8 @@ Thumbs.db
 desktop.ini
 .DS_Store
 .vscode/
+
+# native ROS 2 experiment: small derived files that are published
+!ros2_testbed_v2/**/*.csv
+!ros2_testbed_v2/data_features/*.parquet
+!ros2_testbed_v2/results/ros2_cascade.joblib

@@ -1,8 +1,8 @@
-# Latency-Aware Lightweight Intrusion Detection for ROS 2 Robotic Arm Remote Control
+# Lightweight Cascaded Intrusion Detection for ROS 2-Controlled Robotic Arms
 
 Code accompanying the paper
 
-> H. M. Kim and J. Jang, "Latency-Aware Lightweight Intrusion Detection for ROS 2-Based Robotic Arm Remote Control in IIoT Networks," submitted to *IEEE Access*, 2026.
+> H. M. Kim and J. Jang, "Lightweight Cascaded Intrusion Detection for ROS 2-Controlled Robotic Arms: Evaluation on Public Datasets and a Simulated 500 Hz Control Loop," manuscript, 2026.
 
 Department of AI Software, Kyungwoon University, Gumi, South Korea.
 
@@ -15,6 +15,7 @@ Department of AI Software, Kyungwoon University, Gumi, South Korea.
 | `scripts/figures/` | figure scripts for the manuscript |
 | `latency/` | batch-1 latency measurement in a container pinned to one CPU core (lab workstation) |
 | `ros2_testbed/` | ROS 2 Jazzy + Gazebo Harmonic UR5e testbed (Docker Compose) |
+| `ros2_testbed_v2/` | native ROS 2 experiment: windowed traffic features, code, online run logs, trained cascade, and additional checks on the public datasets |
 | `ros1_testbed/` | ROS 1 Noetic + Gazebo Classic testbed and detection-delay analysis |
 | `results/` | per-fold and summary results behind every table and figure (see `results/README.md`) |
 | `data/` | empty — datasets are **not** redistributed; see below |

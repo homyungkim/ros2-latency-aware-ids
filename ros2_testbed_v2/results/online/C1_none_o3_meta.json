@@ -1,0 +1,8 @@
+{
+    "tag":  "C1_none_o3",
+    "profile":  "monitor",
+    "attack":  "none",
+    "cond":  "C1",
+    "level":  "mid",
+    "rep":  3
+}

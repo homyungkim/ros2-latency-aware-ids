@@ -1,0 +1,8 @@
+{
+    "tag":  "C3_pubinject_o4",
+    "profile":  "monitor",
+    "attack":  "pubinject",
+    "cond":  "C3",
+    "level":  "mid",
+    "rep":  4
+}

@@ -1,0 +1,12 @@
+{
+ "rows": 21831,
+ "runs": 57,
+ "classes": {
+  "benign": 16102,
+  "discflood": 1173,
+  "udpflood": 1171,
+  "synflood": 1171,
+  "subflood": 1170,
+  "pubinject": 1044
+ }
+}

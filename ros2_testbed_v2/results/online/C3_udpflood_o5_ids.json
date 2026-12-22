@@ -1,0 +1,10 @@
+{
+ "tag": "C3_udpflood_o5",
+ "packets": 648556,
+ "dropped": 0,
+ "windows": 827,
+ "cpu_percent": 12.8,
+ "mean_packet_us": 12.43704613017226,
+ "decision_p50_us": 193.18099999999998,
+ "decision_p99_us": 1086.88582
+}

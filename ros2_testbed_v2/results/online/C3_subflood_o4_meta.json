@@ -1,0 +1,8 @@
+{
+    "tag":  "C3_subflood_o4",
+    "profile":  "monitor",
+    "attack":  "subflood",
+    "cond":  "C3",
+    "level":  "mid",
+    "rep":  4
+}

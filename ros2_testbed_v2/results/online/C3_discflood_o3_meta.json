@@ -1,0 +1,8 @@
+{
+    "tag":  "C3_discflood_o3",
+    "profile":  "monitor",
+    "attack":  "discflood",
+    "cond":  "C3",
+    "level":  "mid",
+    "rep":  3
+}

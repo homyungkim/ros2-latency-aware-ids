@@ -1,0 +1,8 @@
+{
+    "tag":  "C2_udpflood_o1",
+    "profile":  "monitor",
+    "attack":  "udpflood",
+    "cond":  "C2",
+    "level":  "mid",
+    "rep":  1
+}

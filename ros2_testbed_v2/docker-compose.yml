@@ -1,0 +1,55 @@
+# ROS 2-native detection testbed. All containers share one isolated bridge network with fixed addresses.
+name: ros2-ids-v2
+x-common: &common
+  image: ids-ros2-v2:jazzy
+  build: { context: ., dockerfile: docker/Dockerfile }
+  environment:
+    - ROS_DOMAIN_ID=7
+    - FASTDDS_BUILTIN_TRANSPORTS=UDPv4
+    - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+    - ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET
+    - ROS_STATIC_PEERS=sim;teleop
+  volumes: ["./data:/data"]
+services:
+  sim:
+    <<: *common
+    container_name: sim
+    command: ["/opt/testbed/sim.sh"]
+    networks: { cell: { ipv4_address: 172.30.7.10 } }
+  teleop:
+    <<: *common
+    container_name: teleop
+    depends_on: [sim]
+    command: ["python3", "/opt/testbed/teleop.py"]
+    networks: { cell: { ipv4_address: 172.30.7.11 } }
+  peer:
+    <<: *common
+    container_name: peer
+    command: ["sleep", "infinity"]
+    networks: { cell: { ipv4_address: 172.30.7.12 } }
+  attacker:
+    <<: *common
+    container_name: attacker
+    cap_add: [NET_ADMIN, NET_RAW]
+    command: ["sleep", "infinity"]
+    networks: { cell: { ipv4_address: 172.30.7.13 } }
+  ids:
+    image: ids-runtime-v2:latest
+    build: { context: ./ids }
+    container_name: ids
+    depends_on: [sim]
+    network_mode: "service:sim"
+    cap_add: [NET_ADMIN, NET_RAW]
+    cpus: 1.0
+    mem_limit: 2g
+    volumes: ["./data:/data", "./results:/results"]
+  train:
+    image: ids-runtime-v2:latest
+    profiles: ["train"]
+    environment: ["OMP_NUM_THREADS=4"]
+    volumes: ["./data:/data", "./results:/results"]
+networks:
+  cell:
+    driver: bridge
+    internal: true
+    ipam: { config: [{ subnet: 172.30.7.0/24 }] }

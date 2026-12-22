@@ -1,0 +1,10 @@
+{
+ "tag": "C3_discflood_o3",
+ "packets": 622362,
+ "dropped": 0,
+ "windows": 838,
+ "cpu_percent": 10.6,
+ "mean_packet_us": 11.036911623781657,
+ "decision_p50_us": 212.894,
+ "decision_p99_us": 1200.74436
+}

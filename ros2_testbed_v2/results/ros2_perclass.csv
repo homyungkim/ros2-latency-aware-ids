@@ -1,0 +1,289 @@
+protocol,fold,model,cls,n,recall_exact,detected
+P1,1,Rate threshold,benign,5452,0.9976155539251651,0.002384446074834923
+P1,1,Rate threshold,discflood,405,0.11358024691358025,0.11358024691358025
+P1,1,Rate threshold,pubinject,349,0.0,0.0
+P1,1,Rate threshold,subflood,390,0.0,0.9923076923076923
+P1,1,Rate threshold,synflood,391,0.0,0.6624040920716112
+P1,1,Rate threshold,udpflood,390,0.0,0.6615384615384615
+P1,1,Decision tree,benign,5452,0.9864269992663243,0.013573000733675716
+P1,1,Decision tree,discflood,405,0.8617283950617284,0.8987654320987655
+P1,1,Decision tree,pubinject,349,0.8538681948424068,0.8710601719197708
+P1,1,Decision tree,subflood,390,0.9923076923076923,0.9948717948717949
+P1,1,Decision tree,synflood,391,0.9974424552429667,1.0
+P1,1,Decision tree,udpflood,390,1.0,1.0
+P1,1,Random forest,benign,5452,0.9908290535583272,0.009170946441672781
+P1,1,Random forest,discflood,405,0.9209876543209876,0.9234567901234568
+P1,1,Random forest,pubinject,349,0.8481375358166189,0.8538681948424068
+P1,1,Random forest,subflood,390,0.9923076923076923,1.0
+P1,1,Random forest,synflood,391,0.9974424552429667,0.9974424552429667
+P1,1,Random forest,udpflood,390,1.0,1.0
+P1,1,XGBoost,benign,5452,0.9913793103448276,0.008620689655172414
+P1,1,XGBoost,discflood,405,0.8864197530864197,0.9259259259259259
+P1,1,XGBoost,pubinject,349,0.836676217765043,0.8452722063037249
+P1,1,XGBoost,subflood,390,0.9923076923076923,1.0
+P1,1,XGBoost,synflood,391,0.9974424552429667,0.9974424552429667
+P1,1,XGBoost,udpflood,390,1.0,1.0
+P1,1,Stage 2 model alone,benign,5452,0.9904622157006603,0.009537784299339692
+P1,1,Stage 2 model alone,discflood,405,0.891358024691358,0.928395061728395
+P1,1,Stage 2 model alone,pubinject,349,0.833810888252149,0.8424068767908309
+P1,1,Stage 2 model alone,subflood,390,0.9923076923076923,1.0
+P1,1,Stage 2 model alone,synflood,391,0.9974424552429667,0.9974424552429667
+P1,1,Stage 2 model alone,udpflood,390,1.0,1.0
+P1,1,LightGBM,benign,5452,0.9930300807043286,0.006969919295671314
+P1,1,LightGBM,discflood,405,0.8864197530864197,0.9234567901234568
+P1,1,LightGBM,pubinject,349,0.8166189111747851,0.8252148997134671
+P1,1,LightGBM,subflood,390,0.9923076923076923,1.0
+P1,1,LightGBM,synflood,391,1.0,1.0
+P1,1,LightGBM,udpflood,390,1.0,1.0
+P1,1,Cascade (eq. 4 threshold),benign,5452,0.9908290535583272,0.009170946441672781
+P1,1,Cascade (eq. 4 threshold),discflood,405,0.891358024691358,0.928395061728395
+P1,1,Cascade (eq. 4 threshold),pubinject,349,0.8424068767908309,0.8538681948424068
+P1,1,Cascade (eq. 4 threshold),subflood,390,0.9923076923076923,1.0
+P1,1,Cascade (eq. 4 threshold),synflood,391,0.9974424552429667,0.9974424552429667
+P1,1,Cascade (eq. 4 threshold),udpflood,390,1.0,1.0
+P1,1,Proposed cascade,benign,5452,0.9908290535583272,0.009170946441672781
+P1,1,Proposed cascade,discflood,405,0.891358024691358,0.928395061728395
+P1,1,Proposed cascade,pubinject,349,0.8424068767908309,0.8538681948424068
+P1,1,Proposed cascade,subflood,390,0.9923076923076923,1.0
+P1,1,Proposed cascade,synflood,391,0.9974424552429667,0.9974424552429667
+P1,1,Proposed cascade,udpflood,390,1.0,1.0
+P1,2,Rate threshold,benign,5296,1.0,0.0
+P1,2,Rate threshold,discflood,376,0.047872340425531915,0.047872340425531915
+P1,2,Rate threshold,pubinject,346,0.0,0.0
+P1,2,Rate threshold,subflood,390,0.0,0.9846153846153847
+P1,2,Rate threshold,synflood,390,0.0,0.6666666666666666
+P1,2,Rate threshold,udpflood,390,0.0,0.6641025641025641
+P1,2,Decision tree,benign,5296,0.9911253776435045,0.008874622356495469
+P1,2,Decision tree,discflood,376,0.9335106382978723,0.9574468085106383
+P1,2,Decision tree,pubinject,346,0.7630057803468208,0.7832369942196532
+P1,2,Decision tree,subflood,390,0.9846153846153847,0.9897435897435898
+P1,2,Decision tree,synflood,390,0.9974358974358974,1.0
+P1,2,Decision tree,udpflood,390,0.9974358974358974,1.0
+P1,2,Random forest,benign,5296,0.9920694864048338,0.007930513595166163
+P1,2,Random forest,discflood,376,0.8404255319148937,0.851063829787234
+P1,2,Random forest,pubinject,346,0.8294797687861272,0.8352601156069365
+P1,2,Random forest,subflood,390,0.9846153846153847,0.9846153846153847
+P1,2,Random forest,synflood,390,1.0,1.0
+P1,2,Random forest,udpflood,390,1.0,1.0
+P1,2,XGBoost,benign,5296,0.9920694864048338,0.007930513595166163
+P1,2,XGBoost,discflood,376,0.848404255319149,0.8696808510638298
+P1,2,XGBoost,pubinject,346,0.8265895953757225,0.8352601156069365
+P1,2,XGBoost,subflood,390,0.982051282051282,0.982051282051282
+P1,2,XGBoost,synflood,390,1.0,1.0
+P1,2,XGBoost,udpflood,390,1.0,1.0
+P1,2,Stage 2 model alone,benign,5296,0.9924471299093656,0.0075528700906344415
+P1,2,Stage 2 model alone,discflood,376,0.8457446808510638,0.8643617021276596
+P1,2,Stage 2 model alone,pubinject,346,0.8265895953757225,0.8352601156069365
+P1,2,Stage 2 model alone,subflood,390,0.982051282051282,0.982051282051282
+P1,2,Stage 2 model alone,synflood,390,1.0,1.0
+P1,2,Stage 2 model alone,udpflood,390,1.0,1.0
+P1,2,LightGBM,benign,5296,0.9848942598187311,0.015105740181268883
+P1,2,LightGBM,discflood,376,0.8696808510638298,0.8962765957446809
+P1,2,LightGBM,pubinject,346,0.846820809248555,0.8670520231213873
+P1,2,LightGBM,subflood,390,0.9846153846153847,0.9846153846153847
+P1,2,LightGBM,synflood,390,1.0,1.0
+P1,2,LightGBM,udpflood,390,1.0,1.0
+P1,2,Cascade (eq. 4 threshold),benign,5296,0.9915030211480362,0.008496978851963747
+P1,2,Cascade (eq. 4 threshold),discflood,376,0.8803191489361702,0.9468085106382979
+P1,2,Cascade (eq. 4 threshold),pubinject,346,0.8294797687861272,0.838150289017341
+P1,2,Cascade (eq. 4 threshold),subflood,390,0.9846153846153847,0.9846153846153847
+P1,2,Cascade (eq. 4 threshold),synflood,390,1.0,1.0
+P1,2,Cascade (eq. 4 threshold),udpflood,390,1.0,1.0
+P1,2,Proposed cascade,benign,5296,0.9915030211480362,0.008496978851963747
+P1,2,Proposed cascade,discflood,376,0.8803191489361702,0.9468085106382979
+P1,2,Proposed cascade,pubinject,346,0.8294797687861272,0.838150289017341
+P1,2,Proposed cascade,subflood,390,0.9846153846153847,0.9846153846153847
+P1,2,Proposed cascade,synflood,390,1.0,1.0
+P1,2,Proposed cascade,udpflood,390,1.0,1.0
+P1,3,Rate threshold,benign,5354,0.9981322375793799,0.0018677624206200972
+P1,3,Rate threshold,discflood,392,0.04591836734693878,0.04591836734693878
+P1,3,Rate threshold,pubinject,349,0.0,0.0
+P1,3,Rate threshold,subflood,390,0.0,1.0
+P1,3,Rate threshold,synflood,390,0.0,0.6641025641025641
+P1,3,Rate threshold,udpflood,391,0.0,0.6624040920716112
+P1,3,Decision tree,benign,5354,0.9901008591707134,0.009899140829286515
+P1,3,Decision tree,discflood,392,0.8903061224489796,0.8979591836734694
+P1,3,Decision tree,pubinject,349,0.8538681948424068,0.8595988538681948
+P1,3,Decision tree,subflood,390,1.0,1.0
+P1,3,Decision tree,synflood,390,1.0,1.0
+P1,3,Decision tree,udpflood,391,0.9974424552429667,1.0
+P1,3,Random forest,benign,5354,0.9921553978333956,0.007844602166604408
+P1,3,Random forest,discflood,392,0.9158163265306123,0.9260204081632653
+P1,3,Random forest,pubinject,349,0.8595988538681948,0.8624641833810889
+P1,3,Random forest,subflood,390,1.0,1.0
+P1,3,Random forest,synflood,390,1.0,1.0
+P1,3,Random forest,udpflood,391,0.9974424552429667,1.0
+P1,3,XGBoost,benign,5354,0.9921553978333956,0.007844602166604408
+P1,3,XGBoost,discflood,392,0.9107142857142857,0.9209183673469388
+P1,3,XGBoost,pubinject,349,0.8538681948424068,0.8567335243553008
+P1,3,XGBoost,subflood,390,1.0,1.0
+P1,3,XGBoost,synflood,390,1.0,1.0
+P1,3,XGBoost,udpflood,391,1.0,1.0
+P1,3,Stage 2 model alone,benign,5354,0.9930892790437056,0.006910720956294359
+P1,3,Stage 2 model alone,discflood,392,0.9158163265306123,0.9183673469387755
+P1,3,Stage 2 model alone,pubinject,349,0.8510028653295129,0.8538681948424068
+P1,3,Stage 2 model alone,subflood,390,1.0,1.0
+P1,3,Stage 2 model alone,synflood,390,1.0,1.0
+P1,3,Stage 2 model alone,udpflood,391,1.0,1.0
+P1,3,LightGBM,benign,5354,0.9925289503175196,0.007471049682480389
+P1,3,LightGBM,discflood,392,0.9132653061224489,0.9209183673469388
+P1,3,LightGBM,pubinject,349,0.8452722063037249,0.8452722063037249
+P1,3,LightGBM,subflood,390,1.0,1.0
+P1,3,LightGBM,synflood,390,1.0,1.0
+P1,3,LightGBM,udpflood,391,0.9974424552429667,0.9974424552429667
+P1,3,Cascade (eq. 4 threshold),benign,5354,0.9927157265595816,0.007284273440418379
+P1,3,Cascade (eq. 4 threshold),discflood,392,0.9132653061224489,0.9183673469387755
+P1,3,Cascade (eq. 4 threshold),pubinject,349,0.8595988538681948,0.8595988538681948
+P1,3,Cascade (eq. 4 threshold),subflood,390,1.0,1.0
+P1,3,Cascade (eq. 4 threshold),synflood,390,1.0,1.0
+P1,3,Cascade (eq. 4 threshold),udpflood,391,1.0,1.0
+P1,3,Proposed cascade,benign,5354,0.9927157265595816,0.007284273440418379
+P1,3,Proposed cascade,discflood,392,0.9132653061224489,0.9183673469387755
+P1,3,Proposed cascade,pubinject,349,0.8595988538681948,0.8595988538681948
+P1,3,Proposed cascade,subflood,390,1.0,1.0
+P1,3,Proposed cascade,synflood,390,1.0,1.0
+P1,3,Proposed cascade,udpflood,391,1.0,1.0
+P2,high,Rate threshold,benign,5363,0.9675554726831997,0.032444527316800295
+P2,high,Rate threshold,discflood,410,0.651219512195122,0.651219512195122
+P2,high,Rate threshold,pubinject,390,0.0,0.0
+P2,high,Rate threshold,subflood,391,0.0,1.0
+P2,high,Rate threshold,synflood,390,0.0,0.9974358974358974
+P2,high,Rate threshold,udpflood,390,0.0,0.9948717948717949
+P2,high,Decision tree,benign,5363,0.9854559015476413,0.014544098452358755
+P2,high,Decision tree,discflood,410,0.5292682926829269,0.5756097560975609
+P2,high,Decision tree,pubinject,390,0.6512820512820513,0.823076923076923
+P2,high,Decision tree,subflood,391,1.0,1.0
+P2,high,Decision tree,synflood,390,1.0,1.0
+P2,high,Decision tree,udpflood,390,1.0,1.0
+P2,high,Random forest,benign,5363,0.9893716203617379,0.010628379638262167
+P2,high,Random forest,discflood,410,0.9878048780487805,0.9878048780487805
+P2,high,Random forest,pubinject,390,0.9769230769230769,0.9923076923076923
+P2,high,Random forest,subflood,391,1.0,1.0
+P2,high,Random forest,synflood,390,1.0,1.0
+P2,high,Random forest,udpflood,390,1.0,1.0
+P2,high,XGBoost,benign,5363,0.9897445459630804,0.010255454036919635
+P2,high,XGBoost,discflood,410,0.35121951219512193,0.35121951219512193
+P2,high,XGBoost,pubinject,390,0.8102564102564103,0.8282051282051283
+P2,high,XGBoost,subflood,391,1.0,1.0
+P2,high,XGBoost,synflood,390,1.0,1.0
+P2,high,XGBoost,udpflood,390,1.0,1.0
+P2,high,Stage 2 model alone,benign,5363,0.9917956367704643,0.008204363229535707
+P2,high,Stage 2 model alone,discflood,410,0.2682926829268293,0.2682926829268293
+P2,high,Stage 2 model alone,pubinject,390,0.8102564102564103,0.823076923076923
+P2,high,Stage 2 model alone,subflood,391,1.0,1.0
+P2,high,Stage 2 model alone,synflood,390,1.0,1.0
+P2,high,Stage 2 model alone,udpflood,390,1.0,1.0
+P2,high,LightGBM,benign,5363,0.9906768599664367,0.009323140033563304
+P2,high,LightGBM,discflood,410,0.5658536585365853,0.5658536585365853
+P2,high,LightGBM,pubinject,390,0.982051282051282,0.9974358974358974
+P2,high,LightGBM,subflood,391,1.0,1.0
+P2,high,LightGBM,synflood,390,1.0,1.0
+P2,high,LightGBM,udpflood,390,1.0,1.0
+P2,high,Cascade (eq. 4 threshold),benign,5363,0.9882528435577103,0.011747156442289764
+P2,high,Cascade (eq. 4 threshold),discflood,410,0.7975609756097561,0.7975609756097561
+P2,high,Cascade (eq. 4 threshold),pubinject,390,0.8025641025641026,0.823076923076923
+P2,high,Cascade (eq. 4 threshold),subflood,391,1.0,1.0
+P2,high,Cascade (eq. 4 threshold),synflood,390,1.0,1.0
+P2,high,Cascade (eq. 4 threshold),udpflood,390,1.0,1.0
+P2,high,Proposed cascade,benign,5363,0.9882528435577103,0.011747156442289764
+P2,high,Proposed cascade,discflood,410,0.7975609756097561,0.7975609756097561
+P2,high,Proposed cascade,pubinject,390,0.8025641025641026,0.823076923076923
+P2,high,Proposed cascade,subflood,391,1.0,1.0
+P2,high,Proposed cascade,synflood,390,1.0,1.0
+P2,high,Proposed cascade,udpflood,390,1.0,1.0
+P2,low,Rate threshold,benign,5450,1.0,0.0
+P2,low,Rate threshold,discflood,359,0.0,0.0
+P2,low,Rate threshold,pubinject,264,0.0,0.0
+P2,low,Rate threshold,subflood,389,0.0,0.9845758354755784
+P2,low,Rate threshold,synflood,391,0.0,0.0
+P2,low,Rate threshold,udpflood,391,0.0,0.0
+P2,low,Decision tree,benign,5450,0.9933944954128441,0.0066055045871559635
+P2,low,Decision tree,discflood,359,0.2116991643454039,0.26740947075208915
+P2,low,Decision tree,pubinject,264,0.3560606060606061,0.35984848484848486
+P2,low,Decision tree,subflood,389,0.9845758354755784,0.9897172236503856
+P2,low,Decision tree,synflood,391,1.0,1.0
+P2,low,Decision tree,udpflood,391,0.9948849104859335,0.9948849104859335
+P2,low,Random forest,benign,5450,0.9957798165137615,0.004220183486238532
+P2,low,Random forest,discflood,359,0.1392757660167131,0.14763231197771587
+P2,low,Random forest,pubinject,264,0.36742424242424243,0.36742424242424243
+P2,low,Random forest,subflood,389,0.987146529562982,0.9897172236503856
+P2,low,Random forest,synflood,391,0.0,0.0
+P2,low,Random forest,udpflood,391,0.9974424552429667,1.0
+P2,low,XGBoost,benign,5450,0.9955963302752293,0.004403669724770643
+P2,low,XGBoost,discflood,359,0.22562674094707522,0.2841225626740947
+P2,low,XGBoost,pubinject,264,0.36363636363636365,0.36363636363636365
+P2,low,XGBoost,subflood,389,0.9820051413881749,0.987146529562982
+P2,low,XGBoost,synflood,391,0.0,0.0
+P2,low,XGBoost,udpflood,391,0.9974424552429667,0.9974424552429667
+P2,low,Stage 2 model alone,benign,5450,0.9955963302752293,0.004403669724770643
+P2,low,Stage 2 model alone,discflood,359,0.22562674094707522,0.29526462395543174
+P2,low,Stage 2 model alone,pubinject,264,0.36363636363636365,0.36363636363636365
+P2,low,Stage 2 model alone,subflood,389,0.9820051413881749,0.987146529562982
+P2,low,Stage 2 model alone,synflood,391,0.0,0.0
+P2,low,Stage 2 model alone,udpflood,391,0.9974424552429667,0.9974424552429667
+P2,low,LightGBM,benign,5450,0.9957798165137615,0.004220183486238532
+P2,low,LightGBM,discflood,359,0.10863509749303621,0.1615598885793872
+P2,low,LightGBM,pubinject,264,0.36742424242424243,0.36742424242424243
+P2,low,LightGBM,subflood,389,0.987146529562982,0.9922879177377892
+P2,low,LightGBM,synflood,391,1.0,1.0
+P2,low,LightGBM,udpflood,391,0.9974424552429667,0.9974424552429667
+P2,low,Cascade (eq. 4 threshold),benign,5450,0.9954128440366973,0.0045871559633027525
+P2,low,Cascade (eq. 4 threshold),discflood,359,0.30919220055710306,0.34540389972144847
+P2,low,Cascade (eq. 4 threshold),pubinject,264,0.35984848484848486,0.36363636363636365
+P2,low,Cascade (eq. 4 threshold),subflood,389,0.9845758354755784,0.9922879177377892
+P2,low,Cascade (eq. 4 threshold),synflood,391,0.0,0.9974424552429667
+P2,low,Cascade (eq. 4 threshold),udpflood,391,0.9974424552429667,0.9974424552429667
+P2,low,Proposed cascade,benign,5450,0.9954128440366973,0.0045871559633027525
+P2,low,Proposed cascade,discflood,359,0.30919220055710306,0.34540389972144847
+P2,low,Proposed cascade,pubinject,264,0.35984848484848486,0.36363636363636365
+P2,low,Proposed cascade,subflood,389,0.9845758354755784,0.9922879177377892
+P2,low,Proposed cascade,synflood,391,0.0,0.9974424552429667
+P2,low,Proposed cascade,udpflood,391,0.9974424552429667,0.9974424552429667
+P2,mid,Rate threshold,benign,5291,1.0,0.0
+P2,mid,Rate threshold,discflood,404,0.0,0.0
+P2,mid,Rate threshold,pubinject,390,0.0,0.0
+P2,mid,Rate threshold,subflood,390,0.0,0.9923076923076923
+P2,mid,Rate threshold,synflood,390,0.0,0.9974358974358974
+P2,mid,Rate threshold,udpflood,390,0.0,0.9948717948717949
+P2,mid,Decision tree,benign,5291,0.989037989037989,0.010962010962010962
+P2,mid,Decision tree,discflood,404,0.9529702970297029,0.9678217821782178
+P2,mid,Decision tree,pubinject,390,0.3282051282051282,0.3384615384615385
+P2,mid,Decision tree,subflood,390,0.9923076923076923,0.9948717948717949
+P2,mid,Decision tree,synflood,390,1.0,1.0
+P2,mid,Decision tree,udpflood,390,1.0,1.0
+P2,mid,Random forest,benign,5291,0.9922509922509922,0.007749007749007749
+P2,mid,Random forest,discflood,404,0.7896039603960396,0.7970297029702971
+P2,mid,Random forest,pubinject,390,0.3384615384615385,0.34615384615384615
+P2,mid,Random forest,subflood,390,0.9948717948717949,0.9948717948717949
+P2,mid,Random forest,synflood,390,1.0,1.0
+P2,mid,Random forest,udpflood,390,1.0,1.0
+P2,mid,XGBoost,benign,5291,0.9924399924399925,0.00756000756000756
+P2,mid,XGBoost,discflood,404,0.8316831683168316,0.844059405940594
+P2,mid,XGBoost,pubinject,390,0.3384615384615385,0.34615384615384615
+P2,mid,XGBoost,subflood,390,0.9948717948717949,0.9948717948717949
+P2,mid,XGBoost,synflood,390,1.0,1.0
+P2,mid,XGBoost,udpflood,390,1.0,1.0
+P2,mid,Stage 2 model alone,benign,5291,0.9896049896049897,0.010395010395010396
+P2,mid,Stage 2 model alone,discflood,404,0.801980198019802,0.8217821782178217
+P2,mid,Stage 2 model alone,pubinject,390,0.8153846153846154,0.8205128205128205
+P2,mid,Stage 2 model alone,subflood,390,0.9948717948717949,0.9948717948717949
+P2,mid,Stage 2 model alone,synflood,390,1.0,1.0
+P2,mid,Stage 2 model alone,udpflood,390,1.0,1.0
+P2,mid,LightGBM,benign,5291,0.989037989037989,0.010962010962010962
+P2,mid,LightGBM,discflood,404,0.9183168316831684,0.9232673267326733
+P2,mid,LightGBM,pubinject,390,0.33589743589743587,0.3435897435897436
+P2,mid,LightGBM,subflood,390,0.9948717948717949,0.9948717948717949
+P2,mid,LightGBM,synflood,390,1.0,1.0
+P2,mid,LightGBM,udpflood,390,1.0,1.0
+P2,mid,Cascade (eq. 4 threshold),benign,5291,0.9873369873369874,0.012663012663012663
+P2,mid,Cascade (eq. 4 threshold),discflood,404,0.6485148514851485,0.9678217821782178
+P2,mid,Cascade (eq. 4 threshold),pubinject,390,0.8641025641025641,0.8743589743589744
+P2,mid,Cascade (eq. 4 threshold),subflood,390,0.9948717948717949,0.9948717948717949
+P2,mid,Cascade (eq. 4 threshold),synflood,390,1.0,1.0
+P2,mid,Cascade (eq. 4 threshold),udpflood,390,1.0,1.0
+P2,mid,Proposed cascade,benign,5291,0.9873369873369874,0.012663012663012663
+P2,mid,Proposed cascade,discflood,404,0.6485148514851485,0.9678217821782178
+P2,mid,Proposed cascade,pubinject,390,0.8641025641025641,0.8743589743589744
+P2,mid,Proposed cascade,subflood,390,0.9948717948717949,0.9948717948717949
+P2,mid,Proposed cascade,synflood,390,1.0,1.0
+P2,mid,Proposed cascade,udpflood,390,1.0,1.0

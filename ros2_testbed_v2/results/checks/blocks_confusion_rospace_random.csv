@@ -1,0 +1,8 @@
+,metasploit SYN flood,nmap SYN flood,nmap discovery,observe,ros2 node crashing,ros2 reconnaissance,ros2 reflection
+metasploit SYN flood,290076,0,0,1524,0,1,0
+nmap SYN flood,0,11282,0,31,0,0,0
+nmap discovery,2,0,18498,1280,0,0,0
+observe,5439,11,920,123134,74,1563,150
+ros2 node crashing,0,1,0,418,2901,0,0
+ros2 reconnaissance,0,0,0,1994,0,18023,0
+ros2 reflection,0,0,0,189,0,0,3559

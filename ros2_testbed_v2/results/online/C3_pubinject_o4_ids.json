@@ -1,0 +1,10 @@
+{
+ "tag": "C3_pubinject_o4",
+ "packets": 436844,
+ "dropped": 0,
+ "windows": 825,
+ "cpu_percent": 9.8,
+ "mean_packet_us": 14.048713437748946,
+ "decision_p50_us": 236.825,
+ "decision_p99_us": 977.3849199999995
+}

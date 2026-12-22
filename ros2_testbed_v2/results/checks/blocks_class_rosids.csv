@@ -1,0 +1,51 @@
+dataset,split,fold,cls,n_train,n_test,test_blocks,f1
+rosids,time blocks,0,Benign,49088,11877,26,96.54256423027435
+rosids,time blocks,0,DoS,30996,4,1,100.0
+rosids,time blocks,0,Subflood,26715,3349,1,97.15917631143844
+rosids,time blocks,0,UnauthPub,5881,1936,2,93.3609958506224
+rosids,time blocks,0,UnauthSub,3998,1288,2,80.3307223672759
+rosids,time blocks,1,Benign,48927,12038,25,96.45513859452272
+rosids,time blocks,1,DoS,20691,10309,4,99.96603755276308
+rosids,time blocks,1,Subflood,23351,6713,2,97.79881301179476
+rosids,time blocks,1,UnauthPub,6478,1339,2,88.39738941261784
+rosids,time blocks,1,UnauthSub,4849,437,1,66.95371367061357
+rosids,time blocks,2,Benign,50137,10828,25,96.10342645330441
+rosids,time blocks,2,DoS,27548,3452,1,100.0
+rosids,time blocks,2,Subflood,30064,0,0,0.0
+rosids,time blocks,2,UnauthPub,5304,2513,2,91.2533443095287
+rosids,time blocks,2,UnauthSub,3934,1352,4,79.69671440606572
+rosids,time blocks,3,Benign,48252,12713,24,96.23690973953738
+rosids,time blocks,3,DoS,24142,6858,2,99.97082847141189
+rosids,time blocks,3,Subflood,16733,13331,4,98.26142949130715
+rosids,time blocks,3,UnauthPub,7156,661,1,90.93632958801498
+rosids,time blocks,3,UnauthSub,3587,1699,2,81.80911207183239
+rosids,time blocks,4,Benign,47456,13509,26,97.41027807368769
+rosids,time blocks,4,DoS,20623,10377,3,99.98554286540407
+rosids,time blocks,4,Subflood,23393,6671,3,97.94743618874499
+rosids,time blocks,4,UnauthPub,6449,1368,2,91.4580265095729
+rosids,time blocks,4,UnauthSub,4776,510,1,74.51381780962129
+rosids,random,0,Benign,48772,12193,125,97.18686663964328
+rosids,random,0,DoS,24800,6200,10,99.99193483345431
+rosids,random,0,Subflood,24051,6013,10,98.31644191305806
+rosids,random,0,UnauthPub,6253,1564,9,93.43206696716034
+rosids,random,0,UnauthSub,4229,1057,10,82.16494845360825
+rosids,random,1,Benign,48772,12193,126,97.14540950988753
+rosids,random,1,DoS,24800,6200,9,99.99193483345431
+rosids,random,1,Subflood,24051,6013,10,98.29317269076306
+rosids,random,1,UnauthPub,6254,1563,9,93.60334297653488
+rosids,random,1,UnauthSub,4228,1058,10,82.23918575063614
+rosids,random,2,Benign,48772,12193,126,97.36831434248408
+rosids,random,2,DoS,24800,6200,10,99.959661153691
+rosids,random,2,Subflood,24051,6013,10,98.33235565239252
+rosids,random,2,UnauthPub,6254,1563,9,93.97049390635023
+rosids,random,2,UnauthSub,4229,1057,10,84.73007712082263
+rosids,random,3,Benign,48772,12193,126,97.1683569979716
+rosids,random,3,DoS,24800,6200,11,99.9758005969186
+rosids,random,3,Subflood,24051,6013,10,98.37439249203955
+rosids,random,3,UnauthPub,6254,1563,9,92.62954618603155
+rosids,random,3,UnauthSub,4229,1057,10,84.5213849287169
+rosids,random,4,Benign,48772,12193,126,97.08659183921553
+rosids,random,4,DoS,24800,6200,10,99.9758005969186
+rosids,random,4,Subflood,24052,6012,10,98.17021990935034
+rosids,random,4,UnauthPub,6253,1564,9,92.59731971920868
+rosids,random,4,UnauthSub,4229,1057,10,82.78008298755186

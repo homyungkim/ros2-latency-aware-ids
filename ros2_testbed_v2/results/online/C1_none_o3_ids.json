@@ -1,0 +1,10 @@
+{
+ "tag": "C1_none_o3",
+ "packets": 433135,
+ "dropped": 0,
+ "windows": 575,
+ "cpu_percent": 9.6,
+ "mean_packet_us": 13.507396924746326,
+ "decision_p50_us": 191.97899999999998,
+ "decision_p99_us": 526.0470999999997
+}

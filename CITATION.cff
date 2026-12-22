@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the paper below."
-title: "Latency-Aware Lightweight Intrusion Detection for ROS 2-Based Robotic Arm Remote Control in IIoT Networks"
+title: "Lightweight Cascaded Intrusion Detection for ROS 2-Controlled Robotic Arms: Evaluation on Public Datasets and a Simulated 500 Hz Control Loop"
 authors:
   - family-names: Kim
     given-names: Ho Myung
@@ -11,4 +11,4 @@ authors:
     orcid: "https://orcid.org/0009-0008-8654-5963"
     affiliation: "Department of AI Software, Kyungwoon University"
 license: MIT
-date-released: 2026-11-11
+date-released: 2026-12-22

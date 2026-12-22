@@ -1,0 +1,8 @@
+{
+    "tag":  "C3_synflood_o5",
+    "profile":  "monitor",
+    "attack":  "synflood",
+    "cond":  "C3",
+    "level":  "mid",
+    "rep":  5
+}

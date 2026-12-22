@@ -1,0 +1,10 @@
+{
+ "tag": "C3_synflood_o1",
+ "packets": 862045,
+ "dropped": 0,
+ "windows": 826,
+ "cpu_percent": 13.2,
+ "mean_packet_us": 9.83731076799935,
+ "decision_p50_us": 197.4765,
+ "decision_p99_us": 1080.5505
+}
